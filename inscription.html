@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <title>Document</title>
+</head>
+
+<body>
+    <form class="container mt-5" id="formulaire-inscription" novalidate>
+        <h1 class="mb-4 text-center">Formulaire d'inscription</h1>
+        <div class="mb-3">
+            <label for="username" class="form-label">Nom d'utilisateur</label>
+            <input type="text" class="form-control" id="username" name="username" required
+                placeholder="Entrez votre nom">
+        </div>
+        <div class="mb-3">
+            <label for="email" class="form-label">Adresse e-mail</label>
+            <input type="email" class="form-control" id="email" name="email" required placeholder="example@mail.com">
+            <div class="invalid-feedback">Veuillez respecter le format d'adresse e-mail.</div>
+            <div class="valid-feedback">L'adresse e-mail est valide.</div>
+
+        </div>
+        <div class="mb-3">
+            <label for="password" class="form-label">Mot de passe</label>
+            <input type="password" class="form-control" id="password" name="password" required minlength="8"
+                pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" required placeholder="Entrez votre mot de passe">
+            <div class="invalid-feedback">1 majuscule, 1 minuscule, 1 chiffre et 1 caractèr spécial.</div>
+            <div class="valid-feedback">Le mot de passe est valide.</div>
+        </div>
+
+        <div class="mb-3">
+            <label for="date_naissance" class="form-label">Date de naissance</label>
+            <input type="date" class="form-control" id="date_naissance" name="date_naissance" required>
+            <div class="invalid-feedback">Veuillez entrer une date de naissance conforme.</div>
+            <div class="valid-feedback">Date de naissance valide.</div>
+
+        </div>
+        <button type="submit" class="btn btn-primary text-right">S'inscrire</button>
+    </form>
+    </div>
+
+    <table class="container table table-sm  mt-5">
+        <thead>
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Nom</th>
+                <th scope="col">Email</th>
+                <th scope="col">Date de naissance</th>
+            </tr>
+        </thead>
+        <tbody id="tbodyUsers" class="table-group-divider">
+            <tr>
+                <th scope="row">1</th>
+                <td>John</td>
+                <td>Doe</td>
+                <td>john@doe.com</td>
+                <td>1990-01-01</td>
+
+            </tr>
+            <tr>
+                <th scope="row">2</th>
+                <td>Jane</td>
+                <td>Doe</td>
+                <td>jane@doe.com</td>
+                <td>1995-05-15</td>
+            </tr>
+            <tr>
+                <th scope="row">3</th>
+                <td>Bob</td>
+                <td>Doe</td>
+                <td>bob@doe.com</td>
+                <td>1992-03-30</td>
+            </tr>
+        </tbody>
+    </table>
+
+
+    <script>
+
+        const inputs = document.querySelectorAll('#formulaire-inscription input');
+
+        inputs.forEach(input => {
+            input.addEventListener('input', () => {
+                if (input.checkValidity()) {
+                    input.classList.add('is-valid');
+                    input.classList.remove('is-invalid');
+                } else {
+                    input.classList.add('is-invalid');
+                    input.classList.remove('is-valid');
+                }
+            });
+        });
+        document.getElementById('formulaire-inscription').addEventListener("submit", function (event) {
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const dateNaissance = new Date(document.getElementById('date_naissance').value);
+            const aujourdhui = new Date();
+
+
+            if (password.length < 8) {
+                event.preventDefault();
+                alert("Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule et un chiffre.");
+                console.log("Mot de passe invalide");
+
+            } else if (dateNaissance > aujourdhui) {
+                event.preventDefault();
+                alert("La date de naissance ne peut pas être dans le futur.");
+                console.log("Date de naissance invalide");
+                return;
+            }
+        });
+    </script>
+
+</body>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+</html>
